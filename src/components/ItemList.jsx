@@ -1,0 +1,22 @@
+// Renders the list of items. Each item is a button that opens its detail view.
+export default function ItemList({ items, onSelect }) {
+  if (items.length === 0) {
+    return <p className="empty">No items yet. Add one below.</p>;
+  }
+
+  return (
+    <ul className="item-list">
+      {items.map((item) => (
+        <li key={item.id}>
+          <button
+            type="button"
+            className="item-link"
+            onClick={() => onSelect(item.id)}
+          >
+            {item.name}
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
