@@ -49,7 +49,10 @@ export default function App() {
     content = (
       <>
         <section className="card">
-          <h2>All items</h2>
+          <h2>
+            All items
+            {!loading && !error && <span className="count"> ({items.length})</span>}
+          </h2>
           {loading && <Loading />}
           {!loading && error && <ErrorMessage message={error} onRetry={retry} />}
           {!loading && !error && <ItemList items={items} onSelect={setSelectedId} />}
